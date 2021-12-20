@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: revenue-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: revenue-backend }
+  template:
+    metadata:
+      labels: { app: revenue-backend }
+    spec:
+      containers:
+        - name: backend
+          image: ai-revenue/backend:latest
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ secretRef: { name: revenue-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: revenue-backend
+spec:
+  selector: { app: revenue-backend }
+  ports: [{ port: 8000, targetPort: 8000 }]

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: revenue-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: revenue-frontend }
+  template:
+    metadata:
+      labels: { app: revenue-frontend }
+    spec:
+      containers:
+        - name: frontend
+          image: ai-revenue/frontend:latest
+          ports: [{ containerPort: 5173 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: revenue-frontend
+spec:
+  type: LoadBalancer
+  selector: { app: revenue-frontend }
+  ports: [{ port: 80, targetPort: 5173 }]
